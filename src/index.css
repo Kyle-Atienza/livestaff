@@ -1,0 +1,126 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/nunito";
+@import "@fontsource/noto-music";
+
+/* Light mode only for now (see CLAUDE.md), so there is no .dark block. */
+
+@theme inline {
+    /* Fonts: Inter = teacher UI, Nunito = headings / student UI, Noto Music = glyphs in buttons */
+    --font-sans: 'Inter Variable', sans-serif;
+    --font-heading: 'Nunito Variable', 'Inter Variable', sans-serif;
+    --font-music: 'Noto Music', serif;
+
+    /* shadcn semantic colours */
+    --color-ring: var(--ring);
+    --color-input: var(--input);
+    --color-border: var(--border);
+    --color-destructive: var(--destructive);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-accent: var(--accent);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-muted: var(--muted);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary: var(--secondary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary: var(--primary);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-popover: var(--popover);
+    --color-card-foreground: var(--card-foreground);
+    --color-card: var(--card);
+    --color-foreground: var(--foreground);
+    --color-background: var(--background);
+
+    /* LiveStaff colours: bg-student, bg-primary-soft, bg-playing, text-live-foreground ... */
+    --color-student: var(--student);
+    --color-primary-soft: var(--primary-soft);
+    --color-playing: var(--playing);
+    --color-playing-light: var(--playing-light);
+    --color-playing-soft: var(--playing-soft);
+    --color-playing-foreground: var(--playing-foreground);
+    --color-live: var(--live);
+    --color-live-soft: var(--live-soft);
+    --color-live-foreground: var(--live-foreground);
+
+    /* The teacher's highlight colours: bg-highlight-yellow/45 for the band behind the music, bg-highlight-yellow for a swatch */
+    --color-highlight-yellow: var(--highlight-yellow);
+    --color-highlight-green: var(--highlight-green);
+    --color-highlight-pink: var(--highlight-pink);
+    --color-highlight-purple: var(--highlight-purple);
+
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-3xl: calc(var(--radius) * 2.2);
+    --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+    --radius: 0.75rem;
+
+    /* Teacher screen background is the default page background; students use bg-student. */
+    --background: #E9ECF3;
+    --student: #EAF0FF;
+
+    /* Ink = main text, muted = secondary text */
+    --foreground: #1B1F3B;
+    --muted-foreground: #5A6079;
+
+    --card: #FFFFFF;
+    --card-foreground: var(--foreground);
+    --popover: #FFFFFF;
+    --popover-foreground: var(--foreground);
+
+    /* Blue = selection and primary actions */
+    --primary: #2F5BEA;
+    --primary-foreground: #FFFFFF;
+    --primary-soft: #E8EEFF;
+    --secondary: var(--primary-soft);
+    --secondary-foreground: var(--foreground);
+    --accent: var(--primary-soft);
+    --accent-foreground: var(--foreground);
+    --muted: #E9ECF3;
+
+    --border: #E3E7F1;
+    --input: var(--border);
+    --ring: var(--primary);
+    --destructive: oklch(0.577 0.245 27.325);
+
+    /* Orange = playing note + metronome beat. Orange text on white is too light (3:1),
+       so anything written on orange uses ink. */
+    --playing: #E07A12;
+    --playing-light: #F6B26B;
+    --playing-soft: #FFF1E3;
+    --playing-foreground: var(--foreground);
+
+    /* Green = live. #1E8E5A on its soft tint is only 3.7:1, so text uses a darker green (4.7:1). */
+    --live: #1E8E5A;
+    --live-soft: #E3F5EC;
+    --live-foreground: #187A4D;
+
+    /* Highlights: bands behind the notes, drawn at under half strength so the staff stays easy to read.
+       Blue and orange are left out on purpose: they already mean "selected" / "section" and "playing". */
+    --highlight-yellow: #FFD21F;
+    --highlight-green: #3FBF7F;
+    --highlight-pink: #FF7AA8;
+    --highlight-purple: #A98BFF;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    }
+  body {
+    @apply bg-background text-foreground;
+    }
+  html {
+    @apply font-sans;
+    }
+  h1, h2, h3, h4 {
+    @apply font-heading;
+    }
+}
