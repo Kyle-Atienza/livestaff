@@ -53,6 +53,10 @@ VITE_SUPABASE_URL=
 VITE_SUPABASE_ANON_KEY=
 ```
 
+Deploying (Netlify): build command `npm run build`, publish directory `dist`, and the same two `VITE_` variables set in the site's environment settings
+(`.env.local` is not deployed, and a change needs a new deploy). `public/_redirects` sends every path to `index.html`, so `/teacher`, `/join` and `/room/:code`
+open when typed or refreshed (without it Netlify answers "Page not found" for anything but `/`).
+
 ## Routes
 
 | Path | Screen |
