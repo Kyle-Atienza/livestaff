@@ -45,7 +45,8 @@ function parseSong(value: unknown): SavedSong | null {
 /** What a song is in the `songs` table (the teacher's `user_id` is added by the database, from who is signed in). */
 export type SongRow = { id: string; saved_at: number; score: Score }
 
-export const songToRow = (song: SavedSong): SongRow => ({ id: song.id, saved_at: song.savedAt, score: song.score })
+/** `saved_at` is a whole number in the database (`bigint`), which refuses a fraction; the app's clock (`nowMs`) has one. */
+export const songToRow = (song: SavedSong): SongRow => ({ id: song.id, saved_at: Math.round(song.savedAt), score: song.score })
 
 /** A song from a row the database returned, or null if the row is not exactly a song. */
 export function songFromRow(row: unknown): SavedSong | null {

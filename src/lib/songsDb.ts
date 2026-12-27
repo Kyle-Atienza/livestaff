@@ -49,6 +49,7 @@ export async function saveSongRow(song: SavedSong): Promise<boolean> {
   if (!supabase || !userId) return false
   try {
     const { error } = await supabase.from('songs').upsert({ ...songToRow(song), user_id: userId }, { onConflict: 'user_id,id' })
+    if (error) console.error('Saving the song failed:', error)
     return !error
   } catch {
     return false
@@ -61,6 +62,7 @@ export async function deleteSongRow(id: string): Promise<boolean> {
   if (!supabase || !userId) return false
   try {
     const { error } = await supabase.from('songs').delete().eq('user_id', userId).eq('id', id)
+    if (error) console.error('Deleting the song failed:', error)
     return !error
   } catch {
     return false

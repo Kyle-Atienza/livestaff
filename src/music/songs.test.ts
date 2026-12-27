@@ -33,6 +33,10 @@ describe('songs as database rows', () => {
     expect(songToRow(song('a', 100))).toMatchObject({ id: 'a', saved_at: 100, score: mary })
   })
 
+  it('stores the time as a whole number: the clock has fractions and the database column does not take them', () => {
+    expect(songToRow(song('a', 1798379819681.424)).saved_at).toBe(1798379819681)
+  })
+
   it('reads the rows of a list newest first', () => {
     const back = songsFromRows([row('a', 100), row('b', 300, { ...mary, title: 'Other' }), row('c', 200)])
     expect(back.map((s) => s.id)).toEqual(['b', 'c', 'a'])
